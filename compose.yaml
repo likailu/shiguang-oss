@@ -1,0 +1,45 @@
+name: shiguang
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shiguang
+      POSTGRES_PASSWORD: ${SG_ADMIN_PASSWORD:?Generate .env with python3 scripts/init-env.py}
+      SG_APP_PASSWORD: ${SG_APP_PASSWORD:?Missing SG_APP_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/10-shiguang.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d shiguang"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${SG_APP_PASSWORD:?Missing SG_APP_PASSWORD}
+      SG_SETUP_TOKEN: ${SG_SETUP_TOKEN:?Missing SG_SETUP_TOKEN}
+      SG_SECURE_COOKIE: "${SG_SECURE_COOKIE:-0}"
+    ports:
+      - "${SG_BIND:-127.0.0.1}:${SG_PORT:-5173}:8000"
+    volumes:
+      - files:/data/files
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+volumes:
+  database:
+  files:

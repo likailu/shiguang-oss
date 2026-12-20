@@ -1,0 +1,33 @@
+{
+  "name": "shiguang-personal-hub",
+  "version": "5.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/vite.mjs --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vue-tsc --noEmit && node scripts/vite.mjs build",
+    "preview": "node scripts/vite.mjs preview --host 127.0.0.1 --port 5173 --strictPort",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "echarts": "^6.0.0",
+    "idb": "^8.0.3",
+    "lucide-vue-next": "^0.562.0",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.25",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "fake-indexeddb": "^6.2.9",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.1.17",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.6",
+    "vue-tsc": "^3.1.5"
+  }
+}

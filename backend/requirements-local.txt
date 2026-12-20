@@ -1,0 +1,9 @@
+# SQLite is included in Python. No PostgreSQL client or server required.
+alembic==1.20.1
+argon2-cffi==25.1.0
+fastapi==0.168.3
+python-multipart==0.0.37
+SQLAlchemy==2.0.59
+uvicorn==0.58.0
+pypdf==7.4.2
+openpyxl==3.1.5
