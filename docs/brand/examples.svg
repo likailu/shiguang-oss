@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 204" width="900" height="204" role="img" aria-labelledby="heading description">
+  <title id="heading">在拾光里找回一条记录</title>
+  <desc id="description">用三条虚构记录展示本地问答，依次展示维修、出游和打印机耗材。减少动态效果时只显示第一条。</desc>
+  <style>
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #123e35 }
+    .question { font-weight: 650; font-size: 31px }
+    .excerpt { font-size: 25px }
+    .source { fill: #16674f; font-size: 21px }
+    .slide { opacity: 0 }
+    .first { opacity: 1 }
+    @media (prefers-reduced-motion: no-preference) {
+      .slide { animation: turn 18s linear infinite }
+      .first { animation-delay: -1s }
+      .second { animation-delay: 5s }
+      .third { animation-delay: 11s }
+      @keyframes turn {
+        0%, 35%, 100% { opacity: 0 }
+        1.66%, 33.33% { opacity: 1 }
+      }
+    }
+  </style>
+  <rect width="900" height="204" rx="18" fill="#f1f6ef"/>
+  <g transform="translate(31 33)">
+    <path d="M0 31Q0 22 10 22H49L60 34H143Q151 34 151 43V123H0Z" fill="#267965"/>
+    <g transform="translate(33 3) rotate(-10 40 55)">
+      <rect width="87" height="109" rx="4" fill="#ffce81"/>
+      <path d="M13 18h45M13 32h58M13 46h36" fill="none" stroke="#bf733c" stroke-width="4"/>
+    </g>
+    <g transform="translate(62 13) rotate(9 44 46)">
+      <rect width="88" height="103" rx="4" fill="#fff" stroke="#d4e2d8"/>
+      <path fill="#d8eddf" d="M7 7H81V80H7Z"/>
+      <circle cx="60" cy="26" r="11" fill="#ffb355"/>
+      <path fill="#70b198" d="M7 61 30 31 61 65 81 48V80H7Z"/>
+      <path fill="#216b59" d="M7 75Q42 43 81 57V80H7Z"/>
+    </g>
+    <path d="M0 69Q0 62 8 62H60L71 72H144Q151 72 151 80V123Q151 133 141 133H10Q0 133 0 123Z" fill="#19816a"/>
+    <path d="M18 90h32" stroke="#d7f1da" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="136" cy="111" r="24" fill="#fffcf0" fill-opacity=".88" stroke="#113e36" stroke-width="6"/>
+    <path d="M154 129l17 17" stroke="#113e36" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="M234 148h13v19h-17v-15z M234 148v5h-4m4 5h9m-9 4h7" fill="none" stroke="#16674f" stroke-width="1.7" stroke-linejoin="round"/>
+  <g fill="#ccded3"><circle cx="812" cy="157" r="5"/><circle cx="833" cy="157" r="5"/><circle cx="854" cy="157" r="5"/></g>
+  <g class="slide first">
+    <text class="question" x="228" y="61">谁帮我修的空调？</text>
+    <text class="excerpt" x="228" y="113">云师傅上门更换了电容。原报价 260 元，实付 220 元。</text>
+    <text class="source" x="260" y="165">书房空调维修</text>
+    <circle cx="812" cy="157" r="5" fill="#14775e"/>
+  </g>
+  <g class="slide second">
+    <text class="question" x="228" y="61">小禾推荐的民宿</text>
+    <text class="excerpt" x="228" y="113">星湖边的「云朵小屋」，可以带狗入住。</text>
+    <text class="source" x="260" y="165">小禾推荐的湖边民宿</text>
+    <circle cx="833" cy="157" r="5" fill="#14775e"/>
+  </g>
+  <g class="slide third">
+    <text class="question" x="228" y="61">打印机用什么墨盒？</text>
+    <text class="excerpt" x="228" y="113">805 黑色和 805 彩色墨盒，备用的放在书柜下层。</text>
+    <text class="source" x="260" y="165">客厅打印机耗材</text>
+    <circle cx="854" cy="157" r="5" fill="#14775e"/>
+  </g>
+</svg>
